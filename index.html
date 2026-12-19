@@ -1972,7 +1972,7 @@ async function tgDecodePublicPreview(data){
   return {data:c.toDataURL('image/png'),w:Math.max(1,Math.round(c.width*ratio)),h:Math.max(1,Math.round(c.height*ratio))};
  }catch(e){return null;}
 }
-const TELEGRAPH_WORKER_BASE='telegraph-api.interpolinpin.workers.dev';
+const TELEGRAPH_WORKER_BASE='https://telegraph-api.interpolinpin.workers.dev';
 async function analyzePublicProfile(platform,raw){
  const handle=tgPublicHandle(platform,raw),name='Telegram';
  if(!handle){toast('Укажите публичный никнейм или ссылку на профиль','error');return;}
