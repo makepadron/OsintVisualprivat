@@ -1980,7 +1980,7 @@ async function analyzePublicProfile(platform,raw){
  if(location.protocol!=='https:'&&location.protocol!=='http:'){const msg='Откройте TeleGraph через GitHub Pages, не как локальный HTML';tgSearchStatus([[name,msg]]);toast(msg,'error');return;}
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),65000);
  try{
-  const res=await fetch(worker+'/api/public-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform,handle}),credentials:'omit',cache:'no-store',signal:controller.signal});
+  const res = await fetch('https://telegraph-api.interpolinpin.workers.dev/api/public-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ platform, handle }), credentials: 'omit', cache: 'no-store', signal: controller.signal });
   const data=await res.json().catch(()=>null);
   if(!res.ok)throw Error(data?.message||('HTTP '+res.status));
   if(!data||typeof data.status!=='string')throw Error('Некорректный ответ Worker');
